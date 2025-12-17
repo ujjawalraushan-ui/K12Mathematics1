@@ -1,0 +1,55 @@
+<!-- Percentage Calculator -->
+<div style="max-width:420px;padding:12px;border:1px solid #ccc;margin:20px 0;">
+
+  <label>
+    Value of X
+    <input type="number" id="pc_x" style="width:100%;margin:6px 0;">
+  </label>
+
+  <label>
+    Total Value
+    <input type="number" id="pc_total" style="width:100%;margin:6px 0;">
+  </label>
+
+  <button type="button" id="pc_btn">Calculate</button>
+
+  <br><br>
+
+  <label>
+    Result (%)
+    <input type="text" id="pc_result" readonly style="width:100%;">
+  </label>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  var xInput = document.getElementById("pc_x");
+  var totalInput = document.getElementById("pc_total");
+  var resultInput = document.getElementById("pc_result");
+  var button = document.getElementById("pc_btn");
+
+  button.addEventListener("click", function () {
+
+    var x = Number(xInput.value);
+    var total = Number(totalInput.value);
+
+    if (xInput.value === "" || totalInput.value === "") {
+      resultInput.value = "Enter both values";
+      return;
+    }
+
+    if (total === 0) {
+      resultInput.value = "Total cannot be 0";
+      return;
+    }
+
+    var percentage = (x / total) * 100;
+    resultInput.value = percentage.toFixed(2) + " %";
+
+  });
+
+});
+</script>
+<!-- End Percentage Calculator -->
